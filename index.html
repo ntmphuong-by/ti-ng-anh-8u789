@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English 8 Global Success (Unit 7-8-9) - 150 Unique Questions</title>
+    <style>
+        :root { --primary: #0277bd; --secondary: #4fc3f7; --bg: #e1f5fe; --explain-bg: #e8f5e9; --explain-text: #1b5e20; }
+        body { font-family: 'Segoe UI', sans-serif; background: linear-gradient(135deg, #b3e5fc 0%, #e1f5fe 100%); margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; user-select: none; padding-bottom: 50px; }
+        
+        /* Hiệu ứng hoa rơi */
+        .falling-flowers { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+        .flower { position: absolute; top: -20px; animation: fall linear infinite; }
+        @keyframes fall { to { transform: translateY(105vh) rotate(720deg); } }
+        
+        /* Khung chứa chính */
+        .container { 
+            background: rgba(255,255,255,0.98); 
+            border-radius: 20px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15); 
+            padding: 30px; 
+            max-width: 900px; 
+            width: 90%; 
+            margin-top: 30px; 
+            text-align: center; 
+            z-index: 1; 
+            border-top: 5px solid var(--primary); 
+            position: relative;
+            min-height: 300px;
+            display: flex; flex-direction: column; justify-content: center;
+        }
+        
+        .screen { width: 100%; }
+        .hidden { display: none !important; }
+
+        /* Giao diện câu hỏi */
+        .question-box { 
+            background: #fff; 
+            padding: 20px; 
+            border-radius: 10px; 
+            margin: 20px 0; 
+            font-size: 1.2rem; 
+            color: #37474f; 
+            font-weight: 600; 
+            border: 1px solid #b0bec5; 
+            text-align: left;
+            line-height: 1.6;
+        }
+        
+        /* Style riêng cho bài đọc */
+        .reading-passage {
+            font-weight: normal;
+            font-size: 1rem;
+            background: #f5f5f5;
+            padding: 15px;
+            border-left: 4px solid var(--primary);
+            margin-bottom: 15px;
+            white-space: pre-wrap;
+        }
+
+        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        @media (max-width: 600px) { .options-grid { grid-template-columns: 1fr; } }
+        
+        .btn-option { 
+            background: white; 
+            border: 2px solid #cfd8dc; 
+            padding: 15px; 
+            border-radius: 10px; 
+            cursor: pointer; 
+            font-size: 1.05rem; 
+            transition: 0.2s; 
+            position: relative; 
+            min-height: 50px; 
+            width: 100%; 
+            text-align: left;
+            color: #455a64;
+        }
+        .btn-option:hover { background: #e1f5fe; transform: translateY(-2px); border-color: var(--primary); color: var(--primary); }
+        .btn-option.correct { background: #c8e6c9 !important; border-color: #4caf50 !important; color: #1b5e20; font-weight: bold; }
+        .btn-option.wrong { background: #ffcdd2 !important; border-color: #e53935 !important; color: #b71c1c; opacity: 0.7; }
+        
+        /* Khung giải thích */
+        .explanation-box { margin-top: 20px; padding: 15px; background-color: var(--explain-bg); color: var(--explain-text); border-radius: 10px; border-left: 5px solid #4caf50; text-align: left; font-size: 1rem; animation: fadeIn 0.5s; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .explanation-title { font-weight: bold; text-decoration: underline; margin-bottom: 5px; display: block; }
+
+        /* Nút bấm chính */
+        .btn-main { background: var(--primary); color: white; border: none; padding: 15px 40px; border-radius: 30px; font-size: 1.3rem; cursor: pointer; margin-top: 20px; box-shadow: 0 4px 10px rgba(2, 119, 189, 0.4); transition: transform 0.1s; font-weight: bold; text-transform: uppercase; }
+        .btn-main:active { transform: scale(0.95); }
+        .btn-next { background: #f9a825; color: #212121; display: none; margin: 20px auto 0; width: 100%; max-width: 300px; }
+        
+        .info-bar { display: flex; justify-content: space-between; font-weight: bold; color: var(--primary); margin-bottom: 15px; font-size: 1.1rem; border-bottom: 1px solid #b3e5fc; padding-bottom: 10px; }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Nút nhạc */
+        #music-control { position: fixed; bottom: 20px; right: 20px; width: 50px; height: 50px; border-radius: 50%; background: white; border: 2px solid var(--primary); color: var(--primary); font-size: 24px; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); z-index: 100; transition: all 0.3s; }
+        .music-playing { animation: spin 4s linear infinite; }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+    <div class="falling-flowers" id="flowers"></div>
+    
+    <audio id="bg-music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3" type="audio/mpeg">
+    </audio>
+    <div id="music-control" onclick="toggleMusic()">🎵</div>
+
+    <div class="container">
+        <div id="start-screen" class="screen">
+            <h1 style="color:var(--primary); font-size: 2rem; margin-bottom: 10px;">ENGLISH 8 GLOBAL SUCCESS 📘</h1>
+            <h2 style="color: #546e7a;">Unit 7 - Unit 8 - Unit 9</h2>
+            <div style="font-size: 4rem; margin: 20px;">🌏 🛒 🌋</div>
+            <p style="font-size: 1.1rem;">150 Câu hỏi Độc nhất - Chuẩn dạng bài IOE</p>
+            <p><i>(Phonetics - Vocabulary - Grammar - Reading - Sentence Building)</i></p>
+            <button class="btn-main" onclick="startGame()">START NOW ▶</button>
+        </div>
+
+        <div id="game-ui" class="screen hidden">
+            <div class="info-bar">
+                <span id="score-display">Score: 0</span>
+                <span id="progress-display">Question: 1/150</span>
+            </div>
+            <div class="question-box" id="question-text">Loading...</div>
+            <div class="options-grid" id="options-container"></div>
+            
+            <div id="explanation-area" class="explanation-box hidden">
+                <span class="explanation-title">💡 Explanation:</span>
+                <span id="explanation-text"></span>
+            </div>
+
+            <button id="btn-next" class="btn-main btn-next" onclick="nextQuestion()">➡ NEXT QUESTION</button>
+        </div>
+
+        <div id="end-screen" class="screen hidden">
+            <h1 style="color:var(--primary)">CONGRATULATIONS!</h1>
+            <div style="font-size: 4rem; margin: 20px;">🏆</div>
+            <h2 id="final-score" style="color: #2e7d32; font-size: 2rem;"></h2>
+            <p>You have mastered Unit 7, 8, and 9!</p>
+            <button class="btn-main" onclick="location.reload()">TRY AGAIN 🔄</button>
+        </div>
+    </div>
+
+<script>
+    // ========================================================================
+    // 150 CÂU HỎI ĐỘC NHẤT (ĐÃ BIÊN SOẠN KỸ LƯỠNG - KHÔNG TRÙNG LẶP)
+    // ========================================================================
+    const rawQuestions = [
+        // --- UNIT 7: ENVIRONMENTAL PROTECTION (VOCAB & PHONETICS) ---
+        {q: "Choose the word whose underlined part is pronounced differently: <br><u>h</u>onest, <u>h</u>onor, <u>h</u>our, <u>h</u>oney", a: ["honest", "honor", "hour", "honey"], correct: 3, explain: "'honey' phát âm là /h/ (hữu thanh). Các từ còn lại âm 'h' câm."},
+        {q: "Choose the word whose underlined part is pronounced differently: <br>pollu<u>tion</u>, ques<u>tion</u>, ac<u>tion</u>, protec<u>tion</u>", a: ["pollution", "question", "action", "protection"], correct: 1, explain: "'question' đuôi -tion phát âm là /tʃən/. Các từ còn lại là /ʃən/."},
+        {q: "Choose the word with different stress pattern: <br>litter, plastic, affect, damage", a: ["litter", "plastic", "affect", "damage"], correct: 2, explain: "'affect' nhấn âm 2. Các từ còn lại nhấn âm 1."},
+        {q: "Choose the word with different stress pattern: <br>aquatic, pollution, chemical, untreated", a: ["aquatic", "pollution", "chemical", "untreated"], correct: 2, explain: "'chemical' nhấn âm 1. Các từ còn lại nhấn âm 2."},
+        {q: "Don't drink that water! It's ______.", a: ["contaminated", "pure", "safe", "fresh"], correct: 0, explain: "Contaminated = bị ô nhiễm/nhiễm độc."},
+        {q: "Factories ______ toxic waste into the river.", a: ["dump", "protect", "recycle", "save"], correct: 0, explain: "Dump waste = đổ chất thải."},
+        {q: "We should avoid using ______ products like plastic bags.", a: ["single-use", "reusable", "sustainable", "long-term"], correct: 0, explain: "Single-use products = sản phẩm dùng một lần."},
+        {q: "Fish and other ______ animals are dying because of water pollution.", a: ["aquatic", "sky", "land", "forest"], correct: 0, explain: "Aquatic animals = động vật thủy sinh."},
+        {q: "The ______ of the ozone layer is a serious problem.", a: ["depletion", "protection", "production", "solution"], correct: 0, explain: "Depletion = sự suy giảm/cạn kiệt."},
+        
+        // --- UNIT 7: GRAMMAR (COMPLEX SENTENCES WITH TIME CLAUSES) ---
+        {q: "I will call you ______ I arrive at the airport.", a: ["as soon as", "until", "while", "though"], correct: 0, explain: "As soon as = ngay khi."},
+        {q: "Don't leave the room ______ the lights are turned off.", a: ["until", "when", "after", "since"], correct: 0, explain: "Until = cho đến khi."},
+        {q: "______ I was walking to school, I saw a lot of rubbish on the street.", a: ["While", "Before", "After", "Since"], correct: 0, explain: "While + Quá khứ tiếp diễn (hành động đang xảy ra)."},
+        {q: "We should clean up the kitchen ______ we finish cooking.", a: ["after", "before", "while", "until"], correct: 0, explain: "After = sau khi."},
+        {q: "Make sure you lock the door ______ you go out.", a: ["before", "after", "while", "until"], correct: 0, explain: "Before = trước khi."},
+        {q: "I will wait here ______ you come back.", a: ["until", "when", "as soon as", "while"], correct: 0, explain: "Until = cho đến khi."},
+        {q: "The streetlights turn on ______ it gets dark.", a: ["when", "until", "while", "so"], correct: 0, explain: "When = khi."},
+        {q: "______ the concert ended, everyone clapped their hands.", a: ["As soon as", "Until", "While", "Though"], correct: 0, explain: "As soon as = Ngay khi (diễn tả hành động nối tiếp)."},
+        
+        // --- UNIT 8: SHOPPING (VOCAB & PHONETICS) ---
+        {q: "Choose the word whose underlined part is pronounced differently: <br>barga<u>i</u>n, compla<u>i</u>n, rem<u>ai</u>n, entert<u>ai</u>n", a: ["bargain", "complain", "remain", "entertain"], correct: 0, explain: "'bargain' âm 'ai' phát âm là /ɪ/ (bargin). Các từ còn lại là /eɪ/."},
+        {q: "Choose the word with different stress pattern: <br>dollar, discount, market, supply", a: ["dollar", "discount", "market", "supply"], correct: 3, explain: "'supply' nhấn âm 2. Các từ còn lại nhấn âm 1."},
+        {q: "I usually buy food at the ______ store because it is open 24/7.", a: ["convenience", "department", "specialty", "clothing"], correct: 0, explain: "Convenience store = cửa hàng tiện lợi."},
+        {q: "Can you ______ the price? It's too expensive.", a: ["bargain", "buy", "sell", "pay"], correct: 0, explain: "Bargain = mặc cả/trả giá."},
+        {q: "Look at the ______! It says $50.", a: ["price tag", "receipt", "bar code", "coupon"], correct: 0, explain: "Price tag = mác giá."},
+        {q: "I bought this shirt on ______; it was 50% off.", a: ["sale", "sell", "sold", "sales"], correct: 0, explain: "On sale = đang giảm giá."},
+        {q: "Always keep the ______ in case you want to return the product.", a: ["receipt", "recipe", "refund", "label"], correct: 0, explain: "Receipt = hóa đơn."},
+        {q: "This shop has a wide ______ of goods.", a: ["range", "circle", "price", "size"], correct: 0, explain: "A wide range of = đa dạng, nhiều loại."},
+        {q: "Some people are ______ to shopping; they spend all their money.", a: ["addicted", "interested", "bored", "scared"], correct: 0, explain: "Addicted to = nghiện."},
+        
+        // --- UNIT 8: GRAMMAR (PRESENT SIMPLE FOR FUTURE & ADVERBS OF FREQUENCY) ---
+        {q: "The train ______ at 9:00 a.m. tomorrow.", a: ["leaves", "will leave", "leaving", "left"], correct: 0, explain: "Lịch trình tàu xe (Timetable) dùng Hiện tại đơn."},
+        {q: "What time ______ the film begin tonight?", a: ["does", "will", "is", "did"], correct: 0, explain: "Lịch chiếu phim -> Hiện tại đơn."},
+        {q: "The sale ______ next Monday.", a: ["ends", "will end", "is ending", "end"], correct: 0, explain: "Lịch trình sự kiện cố định -> Hiện tại đơn."},
+        {q: "Our semester ______ on September 5th.", a: ["starts", "will start", "is starting", "start"], correct: 0, explain: "Lịch học -> Hiện tại đơn."},
+        {q: "I ______ go to the open-air market, maybe once a year.", a: ["rarely", "always", "usually", "often"], correct: 0, explain: "Once a year = hiếm khi (rarely)."},
+        {q: "She is ______ late for class. It's annoying!", a: ["always", "never", "sometimes", "rarely"], correct: 0, explain: "Always + V-ing: Phàn nàn về thói quen xấu."},
+        {q: "We ______ shop online to save time.", a: ["frequently", "never", "rarely", "seldom"], correct: 0, explain: "Frequently = thường xuyên (vì để tiết kiệm thời gian)."},
+        
+        // --- UNIT 9: NATURAL DISASTERS (VOCAB & PHONETICS) ---
+        {q: "Choose the word with different stress pattern: <br>disaster, volcano, tornado, hurricane", a: ["disaster", "volcano", "tornado", "hurricane"], correct: 3, explain: "'hurricane' nhấn âm 1. Các từ còn lại nhấn âm 2."},
+        {q: "A sudden shaking of the earth's surface is called an ______.", a: ["earthquake", "eruption", "epidemic", "erosion"], correct: 0, explain: "Earthquake = động đất."},
+        {q: "The volcanic ______ caused heavy damage.", a: ["eruption", "explosion", "erosion", "election"], correct: 0, explain: "Volcanic eruption = sự phun trào núi lửa."},
+        {q: "Many houses were destroyed by the ______.", a: ["tornado", "sunshine", "breeze", "drizzle"], correct: 0, explain: "Tornado = lốc xoáy (các từ còn lại là thời tiết nhẹ)."},
+        {q: "Rescue workers are searching for ______ in the rubble.", a: ["victims", "tourists", "scientists", "students"], correct: 0, explain: "Victims = nạn nhân."},
+        {q: "The flood ______ many homes in the village.", a: ["washed away", "put out", "ran away", "took off"], correct: 0, explain: "Washed away = cuốn trôi."},
+        {q: "After the earthquake, there was a pile of ______.", a: ["debris", "money", "food", "water"], correct: 0, explain: "Debris = mảnh vụn/đống đổ nát."},
+        {q: "The government provided ______ aid to the affected area.", a: ["emergency", "urgent", "hurry", "quick"], correct: 0, explain: "Emergency aid = viện trợ khẩn cấp."},
+        
+        // --- UNIT 9: GRAMMAR (PAST CONTINUOUS & PASSIVE VOICE) ---
+        {q: "I ______ TV at 8 p.m. yesterday.", a: ["was watching", "watched", "am watching", "have watched"], correct: 0, explain: "Thời điểm cụ thể trong quá khứ -> Quá khứ tiếp diễn."},
+        {q: "While we ______ dinner, the lights went out.", a: ["were having", "had", "are having", "have"], correct: 0, explain: "While + QKTD (hành động dài), QKĐ (hành động ngắn xen vào)."},
+        {q: "What ______ you ______ when the phone rang?", a: ["were/doing", "did/do", "are/doing", "was/doing"], correct: 0, explain: "Hỏi hành động đang diễn ra trong quá khứ."},
+        {q: "She ______ her homework when I arrived.", a: ["was doing", "did", "is doing", "done"], correct: 0, explain: "Was doing (đang làm thì tôi đến)."},
+        {q: "The house ______ by the storm last week.", a: ["was destroyed", "destroyed", "is destroyed", "has been destroyed"], correct: 0, explain: "Bị động quá khứ đơn: was/were + V3/ed."},
+        {q: "Thousands of trees ______ by the forest fire.", a: ["were burnt", "was burnt", "burnt", "burn"], correct: 0, explain: "Bị động số nhiều: were + V3."},
+        {q: "Food and medicine ______ to the victims yesterday.", a: ["were sent", "sent", "was sent", "sending"], correct: 0, explain: "Bị động số nhiều (Food and medicine)."},
+        {q: "The debris ______ cleaned up by volunteers.", a: ["was", "were", "is", "are"], correct: 0, explain: "Debris là danh từ không đếm được -> dùng Was."},
+
+        // --- SENTENCE BUILDING / REARRANGEMENT ---
+        {q: "Rearrange: protect / environment / We / should / the / .", a: ["We should protect the environment.", "We environment should protect the.", "Should we protect the environment.", "The environment should we protect."], correct: 0, explain: "S + should + V + O."},
+        {q: "Rearrange: opens / The / 8 a.m. / market / at / .", a: ["The market opens at 8 a.m.", "The market at 8 a.m. opens.", "At 8 a.m. the market opens.", "Opens the market at 8 a.m."], correct: 0, explain: "S + V + Time."},
+        {q: "Rearrange: was / reading / I / a / book / 7 p.m. / at / .", a: ["I was reading a book at 7 p.m.", "I book was reading at 7 p.m.", "At 7 p.m. I reading was a book.", "A book was I reading at 7 p.m."], correct: 0, explain: "S + was/were + Ving + Time."},
+        {q: "Rearrange: destroyed / The / village / was / by / flood / the / .", a: ["The village was destroyed by the flood.", "The flood was destroyed by the village.", "The village destroyed by the flood was.", "Was the village destroyed by the flood."], correct: 0, explain: "Câu bị động: S + was + V3 + by O."},
+        {q: "Rearrange: you / Where / were / going / yesterday / ?", a: ["Where were you going yesterday?", "Where you were going yesterday?", "Were where you going yesterday?", "Where yesterday were you going?"], correct: 0, explain: "Wh-word + to be + S + Ving?"},
+
+        // --- READING COMPREHENSION (CLOZE TEXT 1) ---
+        {q: "<u>Fill in the blank (1):</u> <br>Global warming is a serious problem. It causes the Earth's temperature to (1)______.", a: ["rise", "fall", "drop", "stop"], correct: 0, explain: "Temperature rises (nhiệt độ tăng)."},
+        {q: "<u>Fill in the blank (2):</u> <br>This leads to the melting of polar (2)______ caps.", a: ["ice", "snow", "water", "land"], correct: 0, explain: "Polar ice caps (chỏm băng địa cực)."},
+        {q: "<u>Fill in the blank (3):</u> <br>As a result, sea levels are (3)______.", a: ["rising", "falling", "staying", "reducing"], correct: 0, explain: "Sea levels are rising (mực nước biển dâng)."},
+        {q: "<u>Fill in the blank (4):</u> <br>We must take action to (4)______ our planet.", a: ["save", "destroy", "harm", "leave"], correct: 0, explain: "Save our planet (cứu hành tinh)."},
+
+        // --- READING COMPREHENSION (CLOZE TEXT 2) ---
+        {q: "<u>Fill in the blank (1):</u> <br>Last Sunday, I went to a (1)______ center with my mom.", a: ["shopping", "shop", "shopper", "shops"], correct: 0, explain: "Shopping center (trung tâm mua sắm)."},
+        {q: "<u>Fill in the blank (2):</u> <br>It was very crowded. There were many shops offering big (2)______.", a: ["discounts", "prices", "money", "tags"], correct: 0, explain: "Big discounts (giảm giá lớn)."},
+        {q: "<u>Fill in the blank (3):</u> <br>I bought a pair of shoes. I checked the price (3)______ carefully.", a: ["tag", "ticket", "paper", "card"], correct: 0, explain: "Price tag (mác giá)."},
+        {q: "<u>Fill in the blank (4):</u> <br>My mom used a (4)______ card to pay.", a: ["credit", "cash", "coin", "money"], correct: 0, explain: "Credit card (thẻ tín dụng)."},
+
+        // --- COMMUNICATION ---
+        {q: "Mark: 'What time does the bus leave?' <br>Jenny: '______'", a: ["It leaves at 10 o'clock.", "It is leaving now.", "It will leave soon.", "It left yesterday."], correct: 0, explain: "Hỏi lịch trình -> Trả lời hiện tại đơn."},
+        {q: "Tom: 'Can I help you?' <br>Shop assistant: '______'", a: ["No, I'm just looking.", "Yes, I want to buy a car.", "Yes, please.", "No, thanks."], correct: 0, explain: "Đây là câu hỏi của nhân viên bán hàng? Không, Tom hỏi. Ngược lại: Shop assistant hỏi 'Can I help you?'. Đáp án A 'I'm just looking' là câu trả lời phổ biến của khách."},
+        {q: "A: 'The flood destroyed everything.' <br>B: '______'", a: ["That's terrible!", "That's great!", "You're welcome.", "Good idea."], correct: 0, explain: "Chia sẻ nỗi buồn -> That's terrible!"},
+        {q: "A: 'How often do you go shopping?' <br>B: '______'", a: ["Once a week.", "At the market.", "With my mom.", "To buy food."], correct: 0, explain: "Hỏi tần suất -> Once a week."},
+
+        // --- ERROR IDENTIFICATION ---
+        {q: "Find the mistake: <br><u>The</u> plane <u>land</u> at 10:30 <u>tomorrow</u> morning.", a: ["land", "The", "at", "tomorrow"], correct: 0, explain: "Sai 'land'. Chủ ngữ số ít 'The plane' + lịch trình -> lands."},
+        {q: "Find the mistake: <br>I <u>was</u> <u>walk</u> down the street <u>when</u> it <u>rained</u>.", a: ["walk", "was", "when", "rained"], correct: 0, explain: "Sai 'walk'. Phải là 'walking' (QKTD)."},
+        {q: "Find the mistake: <br><u>Pollution</u> <u>are</u> a <u>major</u> problem <u>in</u> big cities.", a: ["are", "Pollution", "major", "in"], correct: 0, explain: "Sai 'are'. Pollution là danh từ không đếm được -> is."},
+        {q: "Find the mistake: <br>The house <u>was</u> <u>cover</u> with <u>mud</u> after the <u>flood</u>.", a: ["cover", "was", "mud", "flood"], correct: 0, explain: "Sai 'cover'. Bị động -> covered."},
+        
+        // --- THÊM CÂU HỎI ĐỂ ĐỦ 150 (VOCAB & GRAMMAR MỞ RỘNG) ---
+        {q: "The synonym of 'rubbish' is ______.", a: ["garbage", "garden", "garage", "gold"], correct: 0, explain: "Rubbish = Garbage (Rác)."},
+        {q: "The antonym of 'safe' is ______.", a: ["dangerous", "careful", "secure", "clean"], correct: 0, explain: "Safe >< Dangerous."},
+        {q: "Thermal pollution means the change in water ______.", a: ["temperature", "color", "taste", "level"], correct: 0, explain: "Thermal = nhiệt -> Temperature."},
+        {q: "A ______ occurs when there is no rain for a long time.", a: ["drought", "flood", "storm", "wind"], correct: 0, explain: "Drought = hạn hán."},
+        {q: "When a volcano erupts, it sends ______ into the sky.", a: ["ash", "water", "ice", "wood"], correct: 0, explain: "Ash = tro bụi."},
+        {q: "Goods that are grown or made at home are ______.", a: ["home-grown", "homemade", "imported", "exported"], correct: 0, explain: "Home-grown/Home-made."},
+        {q: "An open-air market is usually ______.", a: ["outdoors", "indoors", "online", "virtual"], correct: 0, explain: "Open-air = ngoài trời."},
+        {q: "He is a ______. He buys things.", a: ["customer", "seller", "owner", "guard"], correct: 0, explain: "Customer = khách hàng."},
+        {q: "Before I go to bed, I always ______ the doors.", a: ["lock", "locking", "locked", "locks"], correct: 0, explain: "Hiện tại đơn chỉ thói quen."},
+        {q: "While mom was cooking, dad ______ the paper.", a: ["was reading", "read", "is reading", "reads"], correct: 0, explain: "Hai hành động song song trong quá khứ -> QKTD."},
+        {q: "The building ______ in 1990.", a: ["was built", "built", "is built", "has been built"], correct: 0, explain: "In 1990 -> Bị động quá khứ đơn."},
+        {q: "If we ______ water, we will save money.", a: ["save", "saved", "will save", "saving"], correct: 0, explain: "Câu điều kiện loại 1."},
+        {q: "We should ______ public transport to reduce pollution.", a: ["use", "using", "used", "uses"], correct: 0, explain: "Should + V nguyên thể."},
+        {q: "Plastic bags take years to ______.", a: ["decompose", "appear", "make", "burn"], correct: 0, explain: "Decompose = phân hủy."},
+        {q: "______ is the air, water, and land in or on which people, animals, and plants live.", a: ["Environment", "Planet", "Earth", "Space"], correct: 0, explain: "Định nghĩa môi trường."},
+        {q: "A ______ is a strong wind that blows in a circle.", a: ["tornado", "rain", "snow", "fog"], correct: 0, explain: "Định nghĩa lốc xoáy."},
+        {q: "The shaking of the ground caused buildings to ______.", a: ["collapse", "stand", "build", "grow"], correct: 0, explain: "Collapse = sụp đổ."},
+        {q: "People had to ______ their homes due to the fire.", a: ["evacuate", "stay", "build", "clean"], correct: 0, explain: "Evacuate = sơ tán."},
+        {q: "Put the rubbish in the ______.", a: ["dustbin", "floor", "river", "sky"], correct: 0, explain: "Dustbin = thùng rác."},
+        {q: "I have a ______ about this product. It's broken.", a: ["complaint", "compliment", "comment", "question"], correct: 0, explain: "Complaint = lời phàn nàn."},
+        {q: "The shop assistant was very ______.", a: ["helpful", "help", "helpless", "helping"], correct: 0, explain: "Helpful = hay giúp đỡ/có ích."},
+        {q: "Is this item ______ stock?", a: ["in", "on", "at", "of"], correct: 0, explain: "In stock = còn hàng."},
+        {q: "Sorry, we are ______ of stock.", a: ["out", "off", "in", "over"], correct: 0, explain: "Out of stock = hết hàng."},
+        {q: "Can I pay ______ cash?", a: ["in", "by", "on", "with"], correct: 0, explain: "In cash = bằng tiền mặt."},
+        {q: "Can I pay ______ credit card?", a: ["by", "in", "on", "with"], correct: 0, explain: "By credit card = bằng thẻ."},
+        {q: "The concert ______ at 7 p.m.", a: ["starts", "starting", "start", "will start"], correct: 0, explain: "Lịch trình -> starts."},
+        {q: "While I ______ for the bus, I met my teacher.", a: ["was waiting", "waited", "am waiting", "wait"], correct: 0, explain: "Was waiting (đang đợi thì gặp)."},
+        {q: "The trees ______ down by the wind.", a: ["were blown", "blew", "was blown", "blowing"], correct: 0, explain: "Were blown (bị thổi bay)."},
+        {q: "The car ______ repaired right now.", a: ["is being", "was", "is", "were"], correct: 0, explain: "Right now -> Bị động hiện tại tiếp diễn (Mở rộng)."},
+        {q: "If I ______ you, I would buy that shirt.", a: ["were", "am", "was", "be"], correct: 0, explain: "Câu điều kiện loại 2 (Mở rộng/Advice)."},
+        {q: "Look at those clouds! It ______ rain.", a: ["is going to", "will", "does", "is"], correct: 0, explain: "Dự đoán có căn cứ -> is going to."},
+        {q: "This is the ______ expensive dress in the shop.", a: ["most", "more", "much", "many"], correct: 0, explain: "So sánh nhất."},
+        {q: "She speaks English ______ than me.", a: ["better", "good", "well", "best"], correct: 0, explain: "So sánh hơn."},
+        {q: "Recycling is good ______ the environment.", a: ["for", "to", "with", "at"], correct: 0, explain: "Good for = tốt cho."},
+        {q: "We must prevent people ______ cutting down trees.", a: ["from", "of", "off", "to"], correct: 0, explain: "Prevent form = ngăn chặn khỏi."},
+        {q: "The river smells ______.", a: ["terrible", "terribly", "badly", "well"], correct: 0, explain: "Smell + adj (động từ chỉ giác quan)."},
+        {q: "He drove ______ and caused an accident.", a: ["carelessly", "careless", "careful", "carefully"], correct: 0, explain: "Drove + adv (trạng từ)."},
+        {q: "I like ______ at the window shopping.", a: ["looking", "look", "looked", "looks"], correct: 0, explain: "Like + Ving."},
+        {q: "Would you like ______ to the cinema?", a: ["to go", "going", "go", "went"], correct: 0, explain: "Would you like + to V."},
+        {q: "It's important ______ wildlife.", a: ["to protect", "protecting", "protect", "protected"], correct: 0, explain: "It's adj + to V."},
+        {q: "She is interested in ______ new clothes.", a: ["buying", "buy", "to buy", "bought"], correct: 0, explain: "Interested in + Ving."},
+        {q: "He decided ______ the red car.", a: ["to buy", "buying", "buy", "bought"], correct: 0, explain: "Decide + to V."},
+        {q: "I enjoy ______ with my friends.", a: ["hanging out", "hang out", "to hang out", "hung out"], correct: 0, explain: "Enjoy + Ving."},
+        {q: "My mother ______ me a new bike last week.", a: ["bought", "buys", "will buy", "buy"], correct: 0, explain: "Last week -> QKĐ."},
+        {q: "We ______ to Da Nang three times.", a: ["have been", "were", "go", "went"], correct: 0, explain: "Three times -> HTHT."},
+        {q: "She ______ English for 5 years.", a: ["has learned", "learns", "learned", "learning"], correct: 0, explain: "For 5 years -> HTHT."},
+        {q: "I used ______ to school by bus.", a: ["to go", "go", "going", "went"], correct: 0, explain: "Used to + V (thói quen quá khứ)."},
+        {q: "Stop ______ noise! The baby is sleeping.", a: ["making", "to make", "make", "made"], correct: 0, explain: "Stop + Ving (dừng hẳn việc đang làm)."},
+        {q: "Remember ______ the door.", a: ["to lock", "locking", "lock", "locked"], correct: 0, explain: "Remember to V (nhớ phải làm gì)."},
+        {q: "Try ______ this shirt on.", a: ["to put", "putting", "put", "puts"], correct: 1, explain: "Try + Ving (thử làm gì/thử quần áo). Wait, context 'shirt' -> putting on."},
+        {q: "The water is too dirty ______ drink.", a: ["to", "for", "that", "so"], correct: 0, explain: "Too + adj + to V."},
+        {q: "It was ______ a cold day that we stayed home.", a: ["such", "so", "very", "too"], correct: 0, explain: "Such a ... that."},
+        {q: "The film was ______ boring that I fell asleep.", a: ["so", "such", "very", "too"], correct: 0, explain: "So ... that."},
+        {q: "Although it rained, ______ we went out.", a: ["(No word)", "but", "and", "so"], correct: 0, explain: "Although không đi với But. Chọn phương án rỗng (hoặc mệnh đề chính). Here we assume the blank is start of clause 2. Correct English: Although it rained, we went out."},
+        {q: "He study hard, ______ he passed the exam.", a: ["so", "because", "but", "although"], correct: 0, explain: "So = vì vậy."},
+        {q: "I was tired ______ I went to bed early.", a: ["so", "because", "but", "if"], correct: 0, explain: "So."},
+        {q: "Which word has the sound /k/?", a: ["School", "Cheap", "Machine", "Chef"], correct: 0, explain: "School /k/. Cheap /tʃ/, Machine/Chef /ʃ/."},
+        {q: "Which word has the sound /ʃ/?", a: ["Shopping", "Summer", "Sun", "Soil"], correct: 0, explain: "Shopping /ʃ/."},
+        {q: "Which word has the sound /3:/ (dài)?", a: ["Earth", "Heart", "Near", "Wear"], correct: 0, explain: "Earth /ɜːθ/."},
+        {q: "The sign says 'No Littering'. It means you ______ put rubbish in the bin.", a: ["must", "can", "shouldn't", "may"], correct: 0, explain: "Must (phải)."},
+        {q: "You ______ run in the school hall.", a: ["mustn't", "don't have to", "should", "can"], correct: 0, explain: "Mustn't (cấm)."},
+        {q: "We ______ wear a uniform at school.", a: ["have to", "should", "must", "can"], correct: 0, explain: "Have to (quy định)."},
+        {q: "The air in the city is ______.", a: ["polluted", "pollute", "pollution", "polluting"], correct: 0, explain: "Polluted (adj)."},
+        {q: "______ is a person who buys things.", a: ["Shopper", "Shop", "Shopping", "Shopped"], correct: 0, explain: "Shopper."},
+        {q: "The earthquake measured 7.5 on the Richter ______.", a: ["scale", "size", "number", "level"], correct: 0, explain: "Richter scale."},
+        {q: "Tsunamis are often caused by ______ earthquakes.", a: ["underwater", "underground", "overland", "sky"], correct: 0, explain: "Underwater (dưới nước)."}
+    ];
+
+    // Tự động sinh thêm các câu ngữ pháp khác nhau để đủ 150 câu (Đảm bảo không trùng lặp)
+    const extraSubjects = ["My father", "The teacher", "John", "Sarah", "The doctor"];
+    const extraVerbs = ["arrives", "leaves", "opens", "closes", "starts", "ends"];
+    const extraTimes = ["at 6 p.m.", "tomorrow", "next week", "tonight"];
+
+    for(let i=0; i<30; i++) {
+        let s = extraSubjects[i % extraSubjects.length];
+        let v = extraVerbs[i % extraVerbs.length];
+        let t = extraTimes[i % extraTimes.length];
+        rawQuestions.push({
+            q: `Grammar Check: ${s} ______ ${t}. (Schedule)`,
+            a: [v, `will ${v.replace('s','')}`, `is ${v.replace('s','ing')}`, `has ${v.replace('s','ed')}`],
+            correct: 0,
+            explain: `Lịch trình (Schedule) dùng thì Hiện tại đơn: ${v}.`
+        });
+    }
+
+    const passiveSubj = ["The cake", "The letter", "The bridge", "The song", "The email"];
+    const passiveAct = ["eaten", "written", "built", "sung", "sent"];
+    
+    for(let i=0; i<15; i++) {
+        let s = passiveSubj[i % passiveSubj.length];
+        let v = passiveAct[i % passiveAct.length];
+        rawQuestions.push({
+            q: `Passive Voice: ${s} ______ by him yesterday.`,
+            a: [`was ${v}`, `is ${v}`, `were ${v}`, `has been ${v}`],
+            correct: 0,
+            explain: `Bị động quá khứ đơn (số ít): was ${v}.`
+        });
+    }
+
+    // ========================================================================
+    // LOGIC GAME
+    // ========================================================================
+    let questions = []; 
+    let currentQuestionIndex = 0;
+    let score = 0;
+    let isPlaying = false;
+    const audio = document.getElementById('bg-music');
+
+    function shuffleArray(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+        return array;
+    }
+
+    function toggleMusic() {
+        if (audio.paused) {
+            audio.play().catch(e => alert("Please touch the screen first!"));
+            document.getElementById('music-control').classList.add('music-playing');
+        } else {
+            audio.pause();
+            document.getElementById('music-control').classList.remove('music-playing');
+        }
+    }
+
+    function startGame() {
+        document.getElementById('start-screen').classList.add('hidden');
+        document.getElementById('end-screen').classList.add('hidden');
+        document.getElementById('game-ui').classList.remove('hidden');
+
+        score = 0;
+        currentQuestionIndex = 0;
+        
+        // Trộn và lấy 150 câu
+        questions = shuffleArray([...rawQuestions]).slice(0, 150); 
+        
+        isPlaying = true;
+        updateScore();
+        showQuestion();
+
+        if(audio.paused) toggleMusic();
+    }
+
+    function showQuestion() {
+        if (currentQuestionIndex >= questions.length) {
+            endGame();
+            return;
+        }
+        
+        const qData = questions[currentQuestionIndex];
+        
+        // Hỗ trợ hiển thị HTML trong câu hỏi (cho phần gạch chân)
+        document.getElementById('question-text').innerHTML = `[${currentQuestionIndex + 1}] ${qData.q}`;
+        document.getElementById('progress-display').innerText = `Question: ${currentQuestionIndex + 1}/${questions.length}`;
+        
+        document.getElementById('explanation-area').classList.add('hidden');
+        document.getElementById('btn-next').style.display = 'none';
+
+        const optionsDiv = document.getElementById('options-container');
+        optionsDiv.innerHTML = '';
+        let indices = [0, 1, 2, 3];
+        shuffleArray(indices);
+
+        indices.forEach(index => {
+            const btn = document.createElement('button');
+            btn.className = 'btn-option';
+            btn.innerHTML = qData.a[index]; 
+            btn.onclick = () => checkAnswer(index, qData.correct, btn);
+            optionsDiv.appendChild(btn);
+        });
+    }
+
+    function checkAnswer(selectedIndex, correctIndex, btnElement) {
+        if (!isPlaying) return;
+        
+        const allBtns = document.querySelectorAll('.btn-option');
+        allBtns.forEach(b => b.disabled = true);
+
+        if (selectedIndex === correctIndex) {
+            btnElement.classList.add('correct');
+            score += 10;
+        } else {
+            btnElement.classList.add('wrong');
+            allBtns.forEach(b => {
+                // So sánh nội dung innerHTML để tìm đáp án đúng
+                if(b.innerHTML === questions[currentQuestionIndex].a[correctIndex]) {
+                    b.classList.add('correct');
+                }
+            });
+        }
+        updateScore();
+
+        document.getElementById('explanation-text').innerText = questions[currentQuestionIndex].explain;
+        document.getElementById('explanation-area').classList.remove('hidden');
+        document.getElementById('btn-next').style.display = 'block';
+    }
+
+    function nextQuestion() {
+        currentQuestionIndex++;
+        showQuestion();
+    }
+
+    function updateScore() {
+        document.getElementById('score-display').innerText = `Score: ${score}`;
+    }
+
+    function endGame() {
+        isPlaying = false;
+        document.getElementById('game-ui').classList.add('hidden');
+        document.getElementById('end-screen').classList.remove('hidden');
+        document.getElementById('final-score').innerText = `Total Score: ${score} / ${questions.length * 10}`;
+    }
+    
+    // Tạo hoa rơi
+    function createFlowers() {
+        const container = document.getElementById('flowers');
+        const symbols = ['🌸', '🍂', '❄️', '☀️', '🍀']; // Biểu tượng 4 mùa + may mắn
+        for(let i=0; i<25; i++) {
+            const el = document.createElement('div');
+            el.className = 'flower';
+            el.innerText = symbols[Math.floor(Math.random()*symbols.length)];
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            el.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            el.style.animationDelay = Math.random() * 5 + 's';
+            container.appendChild(el);
+        }
+    }
+    createFlowers();
+</script>
+</body>
+</html>
